@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 4 — Corporate Classic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0a2647;
+    --blue: #144272;
+    --teal: #205295;
+    --accent: #2c74b3;
+    --gold: #c5a55a;
+    --text: #333;
+    --text-light: #666;
+    --bg: #fff;
+    --bg-alt: #f4f6f9;
+    --border: #dde3ea;
+  }
+
+  body {
+    font-family: 'Rubik', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-sidebar {
+    width: 280px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+  }
+
+  .cover-sidebar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+
+  .cover-sidebar .logo-area {
+    width: 90px;
+    height: 90px;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+  }
+
+  .cover-sidebar .company-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .cover-sidebar .tagline {
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .cover-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+    background: var(--bg-alt);
+  }
+
+  .cover-main .doc-type {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .cover-main h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .cover-main .project-name {
+    font-size: 20px;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+
+  .cover-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 400px;
+  }
+
+  .cover-detail {
+    border-right: 3px solid var(--accent);
+    padding-right: 14px;
+  }
+
+  .cover-detail .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+
+  .cover-detail .value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 40px 60px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    background: var(--navy);
+    color: var(--gold);
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .section-head h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .data-table thead {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .data-table th {
+    padding: 12px 16px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .data-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+
+  .data-table .amount { font-weight: 700; color: var(--navy); }
+
+  .data-table tfoot {
+    background: var(--bg-alt);
+    font-weight: 700;
+  }
+
+  .data-table tfoot td {
+    border-bottom: none;
+    border-top: 2px solid var(--navy);
+    color: var(--navy);
+  }
+
+  /* ── DELIVERABLES ── */
+  .deliverable-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .deliverable-list li {
+    padding: 12px 16px;
+    border-right: 3px solid var(--accent);
+    margin-bottom: 10px;
+    background: var(--bg-alt);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .deliverable-list li strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .deliverable-list li span {
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  /* ── MILESTONE ── */
+  .milestones {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .milestone {
+    flex: 1;
+    background: var(--bg-alt);
+    border-radius: 10px;
+    padding: 24px 18px;
+    text-align: center;
+    border-top: 3px solid var(--accent);
+  }
+
+  .milestone .week {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .milestone h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .milestone p { font-size: 12px; color: var(--text-light); margin: 0; }
+
+  /* ── TERMS ── */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .term-item {
+    background: var(--bg-alt);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .term-item h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .term-item p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  /* ── SIGNATURE ── */
+  .sig-area {
+    display: flex;
+    gap: 60px;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px solid var(--navy);
+  }
+
+  .sig-col {
+    flex: 1;
+  }
+
+  .sig-col .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  .sig-col .line {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .sig-col .name { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .sig-col .role { font-size: 12px; color: var(--text-light); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-sidebar">
+    <div class="logo-area">LOGO</div>
+    <div class="company-name">שם החברה</div>
+    <div class="tagline">סלוגן או תיאור קצר</div>
+  </div>
+  <div class="cover-main">
+    <div class="doc-type">הצעת מחיר</div>
+    <h1>שם הפרויקט</h1>
+    <p class="project-name">תיאור קצר של השירות או הפתרון</p>
+
+    <div class="cover-details">
+      <div class="cover-detail">
+        <div class="label">לקוח</div>
+        <div class="value">שם הלקוח</div>
+      </div>
+      <div class="cover-detail">
+        <div class="label">תאריך</div>
+        <div class="value">מאי 2026</div>
+      </div>
+      <div class="cover-detail">
+        <div class="label">איש קשר</div>
+        <div class="value">שם מלא</div>
+      </div>
+      <div class="cover-detail">
+        <div class="label">מספר הצעה</div>
+        <div class="value">HLX-2026-001</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <h2>תקציר מנהלים</h2>
+    </div>
+    <p>תיאור קצר ומדויק של הפתרון המוצע — מהי הבעיה, מהו הפתרון, ומה הערך העסקי שהלקוח יקבל.</p>
+    <p>שורה שנייה אופציונלית עם הדגשה של התוצאות הצפויות או ROI.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <h2>פירוט השירותים</h2>
+    </div>
+
+    <ul class="deliverable-list">
+      <li>
+        <strong>שירות ראשון</strong>
+        <span>תיאור קצר של מה כלול ומה הערך</span>
+      </li>
+      <li>
+        <strong>שירות שני</strong>
+        <span>תיאור קצר של מה כלול ומה הערך</span>
+      </li>
+      <li>
+        <strong>שירות שלישי</strong>
+        <span>תיאור קצר של מה כלול ומה הערך</span>
+      </li>
+      <li>
+        <strong>שירות רביעי</strong>
+        <span>תיאור קצר של מה כלול ומה הערך</span>
+      </li>
+      <li>
+        <strong>שירות חמישי</strong>
+        <span>תיאור קצר של מה כלול ומה הערך</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <h2>תמחור</h2>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>פריט</th>
+          <th>תיאור</th>
+          <th>סוג</th>
+          <th>מחיר</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>שלב הקמה</strong></td>
+          <td>אפיון, הגדרות, בנייה ראשונית</td>
+          <td>חד-פעמי</td>
+          <td class="amount">₪XX,XXX</td>
+        </tr>
+        <tr>
+          <td><strong>ניהול חודשי</strong></td>
+          <td>ניהול שוטף, אופטימיזציה, דיווח</td>
+          <td>חודשי</td>
+          <td class="amount">₪X,XXX</td>
+        </tr>
+        <tr>
+          <td><strong>פריט נוסף</strong></td>
+          <td>תיאור אופציונלי</td>
+          <td>לפי צורך</td>
+          <td class="amount">₪X,XXX</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">סה״כ שנה ראשונה (הערכה)</td>
+          <td class="amount">₪XXX,XXX</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <h2>לוח זמנים</h2>
+    </div>
+
+    <div class="milestones">
+      <div class="milestone">
+        <div class="week">שלב 1</div>
+        <h4>הקמה ואפיון</h4>
+        <p>שבועות 1-2</p>
+      </div>
+      <div class="milestone">
+        <div class="week">שלב 2</div>
+        <h4>השקה ובדיקות</h4>
+        <p>שבועות 3-4</p>
+      </div>
+      <div class="milestone">
+        <div class="week">שלב 3</div>
+        <h4>ניהול שוטף</h4>
+        <p>חודש 2+</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <h2>תנאי התקשרות</h2>
+    </div>
+
+    <div class="terms-grid">
+      <div class="term-item">
+        <h4>תקופת התחייבות</h4>
+        <p>X חודשים מינימום, לאחר מכן חודש בחודש</p>
+      </div>
+      <div class="term-item">
+        <h4>תנאי יציאה</h4>
+        <p>הודעה מראש של X ימים</p>
+      </div>
+      <div class="term-item">
+        <h4>תנאי תשלום</h4>
+        <p>שוטף + X, העברה בנקאית / כ.א.</p>
+      </div>
+      <div class="term-item">
+        <h4>לא כלול</h4>
+        <p>תקציב מדיה, מנויי תוכנה, וכו׳</p>
+      </div>
+    </div>
+
+    <div class="sig-area">
+      <div class="sig-col">
+        <div class="label">הלקוח</div>
+        <div class="line"></div>
+        <p class="name">שם הלקוח</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+      <div class="sig-col">
+        <div class="label">נותן השירות</div>
+        <div class="line"></div>
+        <p class="name">שם נותן השירות</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  שם החברה &copy; 2026 &nbsp;|&nbsp; הצעה זו תקפה ל-30 יום &nbsp;|&nbsp; מספר הצעה: HLX-2026-001
+</div>
+
+</body>
+</html>

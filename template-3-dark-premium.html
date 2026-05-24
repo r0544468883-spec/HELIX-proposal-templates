@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 3 — Dark Premium</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f0f1a;
+    --surface: #1a1a2e;
+    --surface-2: #222240;
+    --gold: #d4af37;
+    --gold-light: #f0d878;
+    --text: #e0e0e0;
+    --text-muted: #8888a0;
+    --border: #2a2a45;
+    --radius: 14px;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover .gold-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-bottom: 40px;
+  }
+
+  .cover .logo-text {
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 50px;
+    font-weight: 500;
+  }
+
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover .subtitle {
+    font-size: 18px;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 60px;
+  }
+
+  .cover .info-row {
+    display: flex;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover .info-item {
+    text-align: center;
+  }
+
+  .cover .info-item .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .cover .info-item .value {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .cover .gold-line-bottom {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-top: 60px;
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 30px 60px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    margin-bottom: 20px;
+    background: var(--surface);
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 3px 12px;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* ── LIST ── */
+  .elegant-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .elegant-list li {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .elegant-list li:last-child { border-bottom: none; }
+
+  .elegant-list li::before {
+    content: "◆";
+    color: var(--gold);
+    font-size: 8px;
+  }
+
+  /* ── PRICING ── */
+  .price-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .price-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    background: var(--surface-2);
+    text-align: center;
+  }
+
+  .price-card.featured {
+    border-color: var(--gold);
+    position: relative;
+  }
+
+  .price-card.featured::after {
+    content: 'מומלץ';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 14px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+  }
+
+  .price-card .card-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .price-card .amount {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+
+  .price-card .period {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .price-card ul {
+    list-style: none;
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .price-card ul li {
+    padding: 5px 0;
+  }
+
+  .price-card ul li::before {
+    content: "—";
+    color: var(--gold);
+    margin-left: 8px;
+  }
+
+  /* ── TOTAL ── */
+  .total-row {
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 24px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    background: rgba(212,175,55,0.05);
+  }
+
+  .total-row .label {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .total-row .amount {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  /* ── PHASES ── */
+  .phases {
+    margin-top: 20px;
+  }
+
+  .phase {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .phase:last-child { border-bottom: none; }
+
+  .phase-marker {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .phase-info h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .phase-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* ── SIGNATURE ── */
+  .sig-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .sig-block {
+    flex: 1;
+    border-top: 1px solid var(--gold);
+    padding-top: 14px;
+  }
+
+  .sig-block .name { font-weight: 700; font-size: 14px; }
+  .sig-block .role { font-size: 12px; color: var(--text-muted); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    body { background: #fff; color: #1a1a2e; }
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; border-color: #ddd; background: #fff; }
+    .cover h1 { -webkit-text-fill-color: var(--gold); }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="gold-line"></div>
+  <div class="logo-text">שם החברה</div>
+  <h1>הצעת מחיר</h1>
+  <p class="subtitle">שם הפרויקט או השירות</p>
+
+  <div class="info-row">
+    <div class="info-item">
+      <div class="label">עבור</div>
+      <div class="value">שם הלקוח</div>
+    </div>
+    <div class="info-item">
+      <div class="label">תאריך</div>
+      <div class="value">מאי 2026</div>
+    </div>
+    <div class="info-item">
+      <div class="label">תוקף</div>
+      <div class="value">30 יום</div>
+    </div>
+  </div>
+  <div class="gold-line-bottom"></div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <div class="section">
+    <div class="section-tag">תקציר מנהלים</div>
+    <h2>סקירה כללית</h2>
+    <p>תיאור קצר של הפתרון המוצע — מה הבעיה, מה הפתרון, ומה התוצאה הצפויה ללקוח. פסקה תמציתית שמובילה עם ערך.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">השירותים</div>
+    <h2>מה כלול בהצעה</h2>
+    <p>פירוט השירותים והמוצרים הכלולים.</p>
+    <ul class="elegant-list">
+      <li>שירות ראשון — תיאור קצר</li>
+      <li>שירות שני — תיאור קצר</li>
+      <li>שירות שלישי — תיאור קצר</li>
+      <li>שירות רביעי — תיאור קצר</li>
+      <li>שירות חמישי — תיאור קצר</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">השקעה</div>
+    <h2>תמחור</h2>
+
+    <div class="price-cards">
+      <div class="price-card">
+        <div class="card-title">הקמה</div>
+        <div class="amount">₪XX,XXX</div>
+        <div class="period">חד-פעמי</div>
+        <ul>
+          <li>פריט ראשון</li>
+          <li>פריט שני</li>
+          <li>פריט שלישי</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="card-title">חודשי</div>
+        <div class="amount">₪X,XXX</div>
+        <div class="period">לחודש</div>
+        <ul>
+          <li>שירות ראשון</li>
+          <li>שירות שני</li>
+          <li>שירות שלישי</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="total-row">
+      <div class="label">סה״כ שנה ראשונה (הערכה)</div>
+      <div class="amount">₪XXX,XXX</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">לוח זמנים</div>
+    <h2>שלבי העבודה</h2>
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-marker">01</div>
+        <div class="phase-info">
+          <h4>שלב ראשון — הקמה</h4>
+          <p>תיאור קצר של השלב</p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-marker">02</div>
+        <div class="phase-info">
+          <h4>שלב שני — השקה</h4>
+          <p>תיאור קצר של השלב</p>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-marker">03</div>
+        <div class="phase-info">
+          <h4>שלב שלישי — ניהול שוטף</h4>
+          <p>תיאור קצר של השלב</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-tag">תנאים</div>
+    <h2>תנאי התקשרות</h2>
+    <ul class="elegant-list">
+      <li>תנאי ראשון — לדוגמה: תקופת התחייבות מינימלית</li>
+      <li>תנאי שני — לדוגמה: תנאי יציאה</li>
+      <li>תנאי שלישי — לדוגמה: מה לא כלול</li>
+      <li>תנאי רביעי — לדוגמה: תנאי תשלום</li>
+    </ul>
+
+    <div class="sig-row">
+      <div class="sig-block">
+        <p class="name">שם הלקוח</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+      <div class="sig-block">
+        <p class="name">שם נותן השירות</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    שם החברה &copy; 2026 &nbsp;|&nbsp; הצעה זו תקפה ל-30 יום מתאריך הנפקתה
+  </div>
+
+</div>
+
+</body>
+</html>

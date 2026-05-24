@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 1 — Executive Minimal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --border: #e9ecef;
+  }
+
+  body {
+    font-family: 'Assistant', sans-serif;
+    color: var(--primary);
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 50px;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 80px;
+  }
+
+  .cover .logo-placeholder {
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    letter-spacing: 2px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .cover .subtitle {
+    font-size: 18px;
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 50px;
+  }
+
+  .cover .meta {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 2;
+  }
+
+  .cover .meta strong { color: var(--primary); font-weight: 600; }
+
+  .cover .date {
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .cover .accent-line {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 30px auto;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .section-number {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 16px;
+  }
+
+  /* ── PRICING TABLE ── */
+  .pricing-card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 35px;
+    margin: 20px 0;
+  }
+
+  .pricing-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .pricing-card .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0;
+  }
+
+  .pricing-card .price span {
+    font-size: 14px;
+    color: var(--gray);
+    font-family: 'Assistant', sans-serif;
+    font-weight: 400;
+  }
+
+  .pricing-card ul {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .pricing-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: #555;
+  }
+
+  .pricing-card ul li:last-child { border-bottom: none; }
+
+  .pricing-card ul li::before {
+    content: "✓";
+    color: var(--accent);
+    font-weight: 700;
+    margin-left: 10px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    margin: 25px 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-step {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .timeline-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+    color: var(--gray);
+    margin: 0;
+  }
+
+  /* ── TOTAL ── */
+  .total-box {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 12px;
+    padding: 30px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+  }
+
+  .total-box .label {
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  .total-box .amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  /* ── TERMS ── */
+  .terms {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 2;
+  }
+
+  .terms li { margin-bottom: 6px; }
+
+  /* ── SIGNATURE ── */
+  .signature-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    gap: 40px;
+  }
+
+  .signature-block {
+    flex: 1;
+    border-top: 2px solid var(--primary);
+    padding-top: 12px;
+  }
+
+  .signature-block .name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .signature-block .role {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  @media print {
+    .page { padding: 40px; }
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page">
+  <div class="cover">
+    <div class="logo-placeholder">LOGO</div>
+    <h1>הצעת מחיר</h1>
+    <p class="subtitle">שם הפרויקט או השירות</p>
+    <div class="accent-line"></div>
+    <div class="meta">
+      <strong>עבור:</strong> שם הלקוח<br>
+      <strong>מאת:</strong> שם החברה<br>
+      <strong>איש קשר:</strong> שם מלא | טלפון | אימייל
+    </div>
+    <p class="date">מאי 2026</p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="page">
+
+  <div class="section">
+    <div class="section-number">01 — תקציר מנהלים</div>
+    <h2>סקירה כללית</h2>
+    <p>תיאור קצר של הפתרון המוצע, הערך שהוא מביא ללקוח, והתוצאות הצפויות. פסקה אחת עד שתיים שמסבירות את ה"למה" — לא את ה"מה".</p>
+    <p>כאן המקום להדגיש את הבעיה שהלקוח מתמודד איתה ואיך הפתרון שלכם פותר אותה.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-number">02 — הפתרון</div>
+    <h2>מה אנחנו מציעים</h2>
+    <p>תיאור מפורט של השירותים או המוצרים הכלולים בהצעה.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-step">1</div>
+        <div class="timeline-content">
+          <h4>שלב ראשון — הקמה ואפיון</h4>
+          <p>תיאור קצר של מה כולל השלב הזה</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-step">2</div>
+        <div class="timeline-content">
+          <h4>שלב שני — ביצוע</h4>
+          <p>תיאור קצר של מה כולל השלב הזה</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-step">3</div>
+        <div class="timeline-content">
+          <h4>שלב שלישי — ניהול שוטף</h4>
+          <p>תיאור קצר של מה כולל השלב הזה</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-number">03 — השקעה</div>
+    <h2>תמחור</h2>
+
+    <div class="pricing-card">
+      <h3>שלב הקמה (חד-פעמי)</h3>
+      <div class="price">₪XX,XXX</div>
+      <ul>
+        <li>פריט ראשון הכלול בשלב</li>
+        <li>פריט שני הכלול בשלב</li>
+        <li>פריט שלישי הכלול בשלב</li>
+        <li>פריט רביעי הכלול בשלב</li>
+      </ul>
+    </div>
+
+    <div class="pricing-card">
+      <h3>ניהול חודשי (רטיינר)</h3>
+      <div class="price">₪X,XXX <span>/ לחודש</span></div>
+      <ul>
+        <li>שירות חודשי ראשון</li>
+        <li>שירות חודשי שני</li>
+        <li>שירות חודשי שלישי</li>
+      </ul>
+    </div>
+
+    <div class="total-box">
+      <div>
+        <div class="label">סה״כ שנה ראשונה (הערכה)</div>
+      </div>
+      <div class="amount">₪XXX,XXX</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-number">04 — תנאים</div>
+    <h2>תנאי התקשרות</h2>
+    <ul class="terms">
+      <li>תנאי ראשון — לדוגמה: תקופת התחייבות מינימלית</li>
+      <li>תנאי שני — לדוגמה: תנאי יציאה</li>
+      <li>תנאי שלישי — לדוגמה: מה לא כלול</li>
+      <li>תנאי רביעי — לדוגמה: תנאי תשלום</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-number">05 — הצעד הבא</div>
+    <h2>איך ממשיכים מכאן?</h2>
+    <p>תיאור קצר של מה צריך לעשות כדי להתחיל — חתימה, שיחה, תשלום ראשון.</p>
+
+    <div class="signature-area">
+      <div class="signature-block">
+        <p class="name">שם הלקוח</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+      <div class="signature-block">
+        <p class="name">שם נותן השירות</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    הצעה זו תקפה ל-30 יום מתאריך הנפקתה &nbsp;|&nbsp; שם החברה &copy; 2026
+  </div>
+
+</div>
+
+</body>
+</html>

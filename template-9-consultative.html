@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 9 — Consultative (Discovery → Recommendation)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --charcoal: #1c1c1c;
+    --slate: #374151;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --purple-bg: #f5f3ff;
+    --amber: #d97706;
+    --amber-light: #fffbeb;
+    --green: #059669;
+    --green-light: #ecfdf5;
+    --text: #374151;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #fafafa;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.8;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 44px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1c1c1c 0%, #2d1b69 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+  }
+
+  .cover .badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .cover .sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    margin-bottom: 50px;
+    max-width: 480px;
+  }
+
+  .cover .stamp {
+    display: inline-block;
+    background: var(--purple);
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 2;
+  }
+
+  .cover-meta strong { color: #fff; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 40px; }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding: 4px 14px;
+    border-radius: 6px;
+  }
+
+  .section-badge.discovery { background: var(--purple-light); color: var(--purple); }
+  .section-badge.finding { background: var(--amber-light); color: var(--amber); }
+  .section-badge.recommendation { background: var(--green-light); color: var(--green); }
+  .section-badge.investment { background: #f1f5f9; color: var(--slate); }
+
+  .section h2 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+  }
+
+  .section p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+  /* ── DISCOVERY SUMMARY ── */
+  .discovery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .disc-card {
+    background: var(--purple-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border-right: 4px solid var(--purple);
+  }
+
+  .disc-card .q {
+    font-size: 12px;
+    color: var(--purple);
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .disc-card .a {
+    font-size: 14px;
+    color: var(--charcoal);
+    font-weight: 500;
+  }
+
+  /* ── FINDINGS ── */
+  .findings {
+    margin: 20px 0;
+  }
+
+  .finding-item {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .finding-item:last-child { border-bottom: none; }
+
+  .finding-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .finding-icon.problem { background: #fef2f2; }
+  .finding-icon.opportunity { background: var(--amber-light); }
+  .finding-icon.strength { background: var(--green-light); }
+
+  .finding-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 3px;
+  }
+
+  .finding-body p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .finding-body .severity {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .severity.high { background: #fef2f2; color: #dc2626; }
+  .severity.medium { background: var(--amber-light); color: var(--amber); }
+  .severity.low { background: var(--green-light); color: var(--green); }
+
+  /* ── RECOMMENDATION ── */
+  .rec-box {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 30px;
+    margin: 20px 0;
+  }
+
+  .rec-box h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .rec-box p { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+
+  .rec-phases {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .rec-phases li {
+    padding: 14px 18px;
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .rec-phases li .phase-name { font-weight: 600; color: var(--charcoal); }
+
+  .rec-phases li .phase-time {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--green-light);
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── DELIVERABLES TABLE ── */
+  .del-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 20px 0;
+  }
+
+  .del-table thead { background: var(--charcoal); color: #fff; }
+
+  .del-table th {
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 11px;
+    text-align: right;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .del-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .del-table tbody tr:nth-child(even) { background: var(--bg); }
+
+  .del-table .priority {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .priority.p1 { background: #fef2f2; color: #dc2626; }
+  .priority.p2 { background: var(--amber-light); color: var(--amber); }
+  .priority.p3 { background: #f1f5f9; color: var(--slate); }
+
+  /* ── INVESTMENT ── */
+  .invest-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .invest-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .invest-card .type {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .invest-card .amount {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--charcoal);
+  }
+
+  .invest-card .note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .total-strip {
+    background: var(--charcoal);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+
+  .total-strip .label { font-size: 14px; opacity: 0.7; }
+  .total-strip .amount { font-size: 28px; font-weight: 900; }
+
+  /* ── TERMS ── */
+  .terms-list {
+    list-style: none;
+    margin-top: 14px;
+    columns: 2;
+    gap: 16px;
+  }
+
+  .terms-list li {
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    break-inside: avoid;
+  }
+
+  .terms-list li strong {
+    color: var(--charcoal);
+    display: block;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  /* ── SIGNATURE ── */
+  .sig-row {
+    display: flex;
+    gap: 50px;
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 2px solid var(--charcoal);
+  }
+
+  .sig-col { flex: 1; }
+  .sig-col .name { font-weight: 700; font-size: 14px; }
+  .sig-col .role { font-size: 12px; color: var(--muted); }
+
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+  <div class="badge">ייעוץ אסטרטגי</div>
+  <div class="stamp">ממצאים + המלצות</div>
+  <h1>דו״ח אבחון<br>והמלצות פעולה</h1>
+  <p class="sub">על סמך שיחת Discovery ובחינת המצב הקיים — הנה מה שמצאנו ומה שאנחנו ממליצים.</p>
+  <div class="cover-meta">
+    <strong>עבור:</strong> שם הלקוח<br>
+    <strong>מאת:</strong> שם היועץ / החברה<br>
+    <strong>תאריך:</strong> מאי 2026
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="page">
+
+  <!-- ═══ 1. DISCOVERY SUMMARY ═══ -->
+  <div class="section">
+    <div class="section-badge discovery">שלב א׳ — אבחון</div>
+    <h2>מה שמענו ומצאנו</h2>
+    <p>סיכום שיחת ה-Discovery — המטרות שלכם, המצב היום, והאתגרים שזיהינו.</p>
+
+    <div class="discovery-grid">
+      <div class="disc-card">
+        <div class="q">מטרה עסקית</div>
+        <div class="a">תיאור המטרה העיקרית של הלקוח</div>
+      </div>
+      <div class="disc-card">
+        <div class="q">מצב נוכחי</div>
+        <div class="a">תיאור קצר של איפה הלקוח עומד היום</div>
+      </div>
+      <div class="disc-card">
+        <div class="q">קהל יעד</div>
+        <div class="a">מי הלקוחות של הלקוח</div>
+      </div>
+      <div class="disc-card">
+        <div class="q">תקציב / משאבים</div>
+        <div class="a">מה הוגדר כמסגרת</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 2. FINDINGS ═══ -->
+  <div class="section">
+    <div class="section-badge finding">שלב ב׳ — ממצאים</div>
+    <h2>מה זיהינו</h2>
+
+    <div class="findings">
+      <div class="finding-item">
+        <div class="finding-icon problem">🔴</div>
+        <div class="finding-body">
+          <h4>ממצא ראשון — בעיה</h4>
+          <p>תיאור של בעיה שזיהיתם אצל הלקוח — מה לא עובד ולמה</p>
+          <span class="severity high">דחיפות גבוהה</span>
+        </div>
+      </div>
+
+      <div class="finding-item">
+        <div class="finding-icon problem">🔴</div>
+        <div class="finding-body">
+          <h4>ממצא שני — בעיה</h4>
+          <p>תיאור של בעיה נוספת</p>
+          <span class="severity high">דחיפות גבוהה</span>
+        </div>
+      </div>
+
+      <div class="finding-item">
+        <div class="finding-icon opportunity">🟡</div>
+        <div class="finding-body">
+          <h4>ממצא שלישי — הזדמנות</h4>
+          <p>תיאור של הזדמנות שהלקוח לא מנצל</p>
+          <span class="severity medium">עדיפות בינונית</span>
+        </div>
+      </div>
+
+      <div class="finding-item">
+        <div class="finding-icon strength">🟢</div>
+        <div class="finding-body">
+          <h4>ממצא רביעי — חוזקה</h4>
+          <p>משהו שכבר עובד טוב ואפשר לבנות עליו</p>
+          <span class="severity low">ממנף קיים</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 3. RECOMMENDATION ═══ -->
+  <div class="section">
+    <div class="section-badge recommendation">שלב ג׳ — המלצה</div>
+    <h2>מה אנחנו ממליצים</h2>
+    <p>על סמך הממצאים — הנה תוכנית הפעולה המומלצת.</p>
+
+    <div class="rec-box">
+      <h3>תוכנית פעולה מומלצת</h3>
+      <p>תיאור כללי של ההמלצה — מה צריך לעשות, למה, ואיזו תוצאה צפויה.</p>
+
+      <ul class="rec-phases">
+        <li>
+          <span class="phase-name">שלב 1 — הקמה ואפיון</span>
+          <span class="phase-time">שבועות 1-2</span>
+        </li>
+        <li>
+          <span class="phase-name">שלב 2 — ביצוע והשקה</span>
+          <span class="phase-time">שבועות 3-4</span>
+        </li>
+        <li>
+          <span class="phase-name">שלב 3 — ניהול שוטף ואופטימיזציה</span>
+          <span class="phase-time">חודש 2+</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- DELIVERABLES TABLE -->
+    <table class="del-table">
+      <thead>
+        <tr>
+          <th>דליבריבל</th>
+          <th>תיאור</th>
+          <th>שלב</th>
+          <th>עדיפות</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>פריט ראשון</strong></td>
+          <td>תיאור קצר</td>
+          <td>הקמה</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>פריט שני</strong></td>
+          <td>תיאור קצר</td>
+          <td>הקמה</td>
+          <td><span class="priority p1">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>פריט שלישי</strong></td>
+          <td>תיאור קצר</td>
+          <td>השקה</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td><strong>פריט רביעי</strong></td>
+          <td>תיאור קצר</td>
+          <td>שוטף</td>
+          <td><span class="priority p2">P2</span></td>
+        </tr>
+        <tr>
+          <td><strong>פריט חמישי</strong></td>
+          <td>תיאור קצר</td>
+          <td>שוטף</td>
+          <td><span class="priority p3">P3</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 4. INVESTMENT ═══ -->
+  <div class="section">
+    <div class="section-badge investment">שלב ד׳ — השקעה</div>
+    <h2>תמחור</h2>
+
+    <div class="invest-cards">
+      <div class="invest-card">
+        <div class="type">הקמה</div>
+        <div class="amount">₪XX,XXX</div>
+        <div class="note">חד-פעמי</div>
+      </div>
+      <div class="invest-card">
+        <div class="type">ניהול חודשי</div>
+        <div class="amount">₪X,XXX</div>
+        <div class="note">לחודש</div>
+      </div>
+    </div>
+
+    <div class="total-strip">
+      <span class="label">סה״כ שנה ראשונה (הערכה)</span>
+      <span class="amount">₪XXX,XXX</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 5. TERMS ═══ -->
+  <div class="section">
+    <div class="section-badge investment">תנאים</div>
+    <h2>תנאי התקשרות</h2>
+
+    <ul class="terms-list">
+      <li><strong>תקופת התחייבות</strong>X חודשים מינימום</li>
+      <li><strong>תנאי יציאה</strong>הודעה של X ימים מראש</li>
+      <li><strong>תנאי תשלום</strong>שוטף + X, העברה בנקאית</li>
+      <li><strong>לא כלול</strong>תקציב מדיה, מנויי תוכנה</li>
+    </ul>
+
+    <div class="sig-row">
+      <div class="sig-col">
+        <p class="name">שם הלקוח</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+      <div class="sig-col">
+        <p class="name">שם היועץ / החברה</p>
+        <p class="role">תפקיד</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    שם החברה &copy; 2026 &nbsp;|&nbsp; מסמך זה חסוי ומיועד לנמען בלבד
+  </div>
+
+</div>
+
+</body>
+</html>

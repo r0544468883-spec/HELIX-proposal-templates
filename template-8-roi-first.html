@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 8 — ROI-First</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --emerald-light: #d1fae5;
+    --emerald-bg: #ecfdf5;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 44px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--dark);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+  }
+
+  .cover .tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--emerald);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .cover h1 {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .cover h1 .green { color: var(--emerald); }
+
+  .cover .lead {
+    font-size: 17px;
+    color: #94a3b8;
+    font-weight: 300;
+    margin-bottom: 50px;
+    max-width: 480px;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 30px;
+  }
+
+  .cover-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px 28px;
+    text-align: center;
+  }
+
+  .cover-stat .number {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--emerald);
+  }
+
+  .cover-stat .desc {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  .cover-meta {
+    margin-top: 50px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .cover-meta strong { color: #fff; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--emerald);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  .section p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+  /* ── ROI CALCULATOR ── */
+  .roi-calculator {
+    background: var(--emerald-bg);
+    border: 2px solid var(--emerald);
+    border-radius: 16px;
+    padding: 36px;
+    margin: 24px 0;
+  }
+
+  .roi-calculator h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .roi-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .roi-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .roi-item .value {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--emerald-dark);
+  }
+
+  .roi-item .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .roi-arrow {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+  }
+
+  .roi-result {
+    background: var(--emerald-dark);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .roi-result .big {
+    font-size: 36px;
+    font-weight: 900;
+  }
+
+  .roi-result .desc {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+
+  /* ── COST OF INACTION ── */
+  .cost-box {
+    background: var(--red-light);
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+
+  .cost-box h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .cost-box p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+
+  /* ── METRICS GRID ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .metric {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+
+  .metric .num {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--emerald-dark);
+  }
+
+  .metric .label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── SERVICE LIST ── */
+  .service-list {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .service-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .service-list li:last-child { border-bottom: none; }
+
+  .service-list li .check {
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  /* ── INVESTMENT TABLE ── */
+  .invest-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+
+  .invest-table thead {
+    background: var(--dark);
+    color: #fff;
+  }
+
+  .invest-table th {
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 12px;
+    text-align: right;
+    letter-spacing: 1px;
+  }
+
+  .invest-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .invest-table .amount {
+    font-weight: 700;
+    color: var(--dark);
+    text-align: left;
+  }
+
+  .invest-table tfoot {
+    background: var(--emerald-bg);
+  }
+
+  .invest-table tfoot td {
+    font-weight: 700;
+    color: var(--emerald-dark);
+    border-top: 2px solid var(--emerald);
+    border-bottom: none;
+  }
+
+  /* ── COMPARISON: COST vs VALUE ── */
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 24px 0;
+  }
+
+  .compare-side {
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .compare-side.cost {
+    background: var(--red-light);
+    border: 1px solid #fecaca;
+  }
+
+  .compare-side.value {
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald);
+  }
+
+  .compare-side .side-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .compare-side.cost .side-label { color: var(--red); }
+  .compare-side.value .side-label { color: var(--emerald-dark); }
+
+  .compare-side .side-amount {
+    font-size: 30px;
+    font-weight: 900;
+  }
+
+  .compare-side.cost .side-amount { color: var(--red); }
+  .compare-side.value .side-amount { color: var(--emerald-dark); }
+
+  .compare-vs {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--muted);
+  }
+
+  /* ── TERMS ── */
+  .terms-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .terms-pills span {
+    background: var(--bg);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── SIGNATURE ── */
+  .sig-row {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 2px solid var(--dark);
+  }
+
+  .sig-col { flex: 1; }
+  .sig-col .name { font-weight: 700; font-size: 14px; }
+  .sig-col .role { font-size: 12px; color: var(--muted); }
+
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER — opens with numbers ═══ -->
+<div class="cover">
+  <div class="tag">הצעת מחיר</div>
+  <h1>תוצאות שמדברות<br>בשפה של <span class="green">מספרים</span></h1>
+  <p class="lead">לא מבטיחים — מראים. הנה התוצאות שהשגנו ללקוחות דומים לכם.</p>
+
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <div class="number">+340%</div>
+      <div class="desc">גידול בלידים</div>
+    </div>
+    <div class="cover-stat">
+      <div class="number">6.2x</div>
+      <div class="desc">ROI ממוצע</div>
+    </div>
+    <div class="cover-stat">
+      <div class="number">45 יום</div>
+      <div class="desc">עד ליד ראשון</div>
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <strong>עבור:</strong> שם הלקוח &nbsp;&nbsp;|&nbsp;&nbsp;
+    <strong>מאת:</strong> שם החברה &nbsp;&nbsp;|&nbsp;&nbsp;
+    מאי 2026
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="page">
+
+  <!-- ═══ 1. RESULTS FIRST ═══ -->
+  <div class="section">
+    <div class="section-label">תוצאות</div>
+    <h2>מה השגנו ללקוחות דומים</h2>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="num">XX</div>
+        <div class="label">לידים חדשים / חודש</div>
+      </div>
+      <div class="metric">
+        <div class="num">XX%</div>
+        <div class="label">אחוז המרה</div>
+      </div>
+      <div class="metric">
+        <div class="num">₪XXK</div>
+        <div class="label">הכנסה חדשה / חודש</div>
+      </div>
+      <div class="metric">
+        <div class="num">X.Xx</div>
+        <div class="label">ROI</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 2. ROI CALCULATOR ═══ -->
+  <div class="section">
+    <div class="section-label">החזר השקעה</div>
+    <h2>כמה זה שווה לכם</h2>
+
+    <div class="roi-calculator">
+      <h3>מחשבון ROI מותאם ל-[שם הלקוח]</h3>
+      <div class="roi-grid">
+        <div class="roi-item">
+          <div class="label">לידים חדשים / חודש</div>
+          <div class="value">XX</div>
+          <div class="sub">בממוצע</div>
+        </div>
+        <div class="roi-item">
+          <div class="label">אחוז סגירה</div>
+          <div class="value">XX%</div>
+          <div class="sub">מהלידים</div>
+        </div>
+        <div class="roi-item">
+          <div class="label">ערך עסקה ממוצע</div>
+          <div class="value">₪XXK</div>
+          <div class="sub">לעסקה</div>
+        </div>
+      </div>
+      <div class="roi-arrow">▼</div>
+      <div class="roi-result">
+        <div class="big">₪XXX,XXX</div>
+        <div class="desc">הכנסה שנתית חדשה צפויה</div>
+      </div>
+    </div>
+
+    <div class="compare-row">
+      <div class="compare-side cost">
+        <div class="side-label">עלות שנתית</div>
+        <div class="side-amount">₪XXX,XXX</div>
+      </div>
+      <div class="compare-vs">VS</div>
+      <div class="compare-side value">
+        <div class="side-label">הכנסה חדשה צפויה</div>
+        <div class="side-amount">₪X,XXX,XXX</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 3. COST OF INACTION ═══ -->
+  <div class="section">
+    <div class="cost-box">
+      <h4>מה קורה אם לא עושים כלום?</h4>
+      <p>כל חודש שעובר בלי פעולה — זה עוד XX לידים שלא נכנסו, עוד ₪XXX,XXX בהכנסות שהלכו למתחרים. בשנה שעברה זה הסתכם ב-₪X,XXX,XXX שנשארו על השולחן.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 4. WHAT'S INCLUDED ═══ -->
+  <div class="section">
+    <div class="section-label">שירותים</div>
+    <h2>מה כלול</h2>
+
+    <ul class="service-list">
+      <li><span>שירות ראשון — תיאור קצר</span> <span class="check">✓</span></li>
+      <li><span>שירות שני — תיאור קצר</span> <span class="check">✓</span></li>
+      <li><span>שירות שלישי — תיאור קצר</span> <span class="check">✓</span></li>
+      <li><span>שירות רביעי — תיאור קצר</span> <span class="check">✓</span></li>
+      <li><span>שירות חמישי — תיאור קצר</span> <span class="check">✓</span></li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 5. INVESTMENT (after ROI!) ═══ -->
+  <div class="section">
+    <div class="section-label">השקעה</div>
+    <h2>תמחור</h2>
+
+    <table class="invest-table">
+      <thead>
+        <tr>
+          <th>פריט</th>
+          <th>תיאור</th>
+          <th>מחיר</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>שלב הקמה</strong></td>
+          <td>אפיון, הגדרות, בנייה</td>
+          <td class="amount">₪XX,XXX</td>
+        </tr>
+        <tr>
+          <td><strong>ניהול חודשי</strong></td>
+          <td>ניהול, אופטימיזציה, דיווח</td>
+          <td class="amount">₪X,XXX / חודש</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2"><strong>סה״כ שנה ראשונה</strong></td>
+          <td class="amount">₪XXX,XXX</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 6. TERMS ═══ -->
+  <div class="section">
+    <div class="section-label">תנאים</div>
+    <h2>תנאי התקשרות</h2>
+    <div class="terms-pills">
+      <span>התחייבות: X חודשים</span>
+      <span>יציאה: הודעה של X ימים</span>
+      <span>לא כלול: תקציב מדיה</span>
+      <span>תשלום: שוטף + X</span>
+      <span>תוקף הצעה: 30 יום</span>
+    </div>
+
+    <div class="sig-row">
+      <div class="sig-col">
+        <p class="name">שם הלקוח</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+      <div class="sig-col">
+        <p class="name">שם נותן השירות</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    שם החברה &copy; 2026 &nbsp;|&nbsp; הצעה תקפה ל-30 יום
+  </div>
+
+</div>
+
+</body>
+</html>

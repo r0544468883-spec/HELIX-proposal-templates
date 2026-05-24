@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 5 — One-Pager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #111827;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --green: #059669;
+    --green-light: #d1fae5;
+    --text: #374151;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #fff;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 36px 44px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--primary);
+    margin-bottom: 24px;
+  }
+
+  .header-right h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+
+  .header-right .subtitle {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .header-left {
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .header-left strong { color: var(--primary); }
+
+  /* ── TWO COLUMN LAYOUT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+
+  /* ── SECTIONS ── */
+  .block {
+    margin-bottom: 20px;
+  }
+
+  .block-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .block p {
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  /* ── COMPACT LIST ── */
+  .compact-list {
+    list-style: none;
+    font-size: 12.5px;
+  }
+
+  .compact-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .compact-list li:last-child { border-bottom: none; }
+
+  .compact-list li::before {
+    content: "●";
+    color: var(--accent);
+    font-size: 6px;
+  }
+
+  /* ── PRICING INLINE ── */
+  .pricing-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .price-chip {
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .price-chip.highlight {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .price-chip .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .price-chip.highlight .label { opacity: 0.8; }
+
+  .price-chip .amount {
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .price-chip .note {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .price-chip.highlight .note { opacity: 0.7; }
+
+  /* ── TIMELINE COMPACT ── */
+  .timeline-bar {
+    display: flex;
+    gap: 0;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .tl-segment {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .tl-segment:nth-child(1) { background: var(--accent); color: #fff; }
+  .tl-segment:nth-child(2) { background: #3b82f6; color: #fff; }
+  .tl-segment:nth-child(3) { background: #60a5fa; color: #fff; }
+
+  .tl-segment strong { display: block; font-size: 12px; }
+
+  /* ── TERMS COMPACT ── */
+  .terms-inline {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .terms-inline span {
+    background: #f3f4f6;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── FOOTER ── */
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 3px solid var(--primary);
+  }
+
+  .footer-bar .cta {
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    font-family: 'Heebo', sans-serif;
+    cursor: pointer;
+  }
+
+  .footer-bar .contact {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-bar .contact strong { color: var(--primary); }
+
+  /* ── SIGNATURE COMPACT ── */
+  .sig-compact {
+    display: flex;
+    gap: 40px;
+    margin-top: 24px;
+  }
+
+  .sig-compact > div {
+    flex: 1;
+    border-top: 1px solid var(--primary);
+    padding-top: 8px;
+    font-size: 12px;
+  }
+
+  .sig-compact strong { font-size: 13px; }
+
+  @media print {
+    .page { padding: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-right">
+      <h1>הצעת מחיר</h1>
+      <div class="subtitle">שם הפרויקט או השירות</div>
+    </div>
+    <div class="header-left">
+      <strong>שם החברה</strong><br>
+      עבור: שם הלקוח<br>
+      תאריך: מאי 2026<br>
+      מס׳ הצעה: 001
+    </div>
+  </div>
+
+  <!-- TWO COLUMNS -->
+  <div class="two-col">
+    <div>
+      <div class="block">
+        <div class="block-title">תקציר מנהלים</div>
+        <p>תיאור קצר של הפתרון — מה הבעיה, מה הפתרון, מה התוצאה. שתי שורות מקסימום שמסבירות את הערך.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">שלב הקמה</div>
+        <ul class="compact-list">
+          <li>פריט ראשון הכלול בהקמה</li>
+          <li>פריט שני הכלול בהקמה</li>
+          <li>פריט שלישי הכלול בהקמה</li>
+          <li>פריט רביעי הכלול בהקמה</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="block">
+        <div class="block-title">למה אנחנו</div>
+        <p>בידול מרכזי ראשון שמסביר למה לבחור בכם. נסיון, תוצאות, גישה ייחודית.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">ניהול חודשי</div>
+        <ul class="compact-list">
+          <li>שירות חודשי ראשון</li>
+          <li>שירות חודשי שני</li>
+          <li>שירות חודשי שלישי</li>
+          <li>שירות חודשי רביעי</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="block">
+    <div class="block-title">תמחור</div>
+    <div class="pricing-row">
+      <div class="price-chip">
+        <div class="label">הקמה</div>
+        <div class="amount">₪XX,XXX</div>
+        <div class="note">חד-פעמי</div>
+      </div>
+      <div class="price-chip">
+        <div class="label">חודשי</div>
+        <div class="amount">₪X,XXX</div>
+        <div class="note">לחודש</div>
+      </div>
+      <div class="price-chip highlight">
+        <div class="label">סה״כ שנה א׳</div>
+        <div class="amount">₪XXX,XXX</div>
+        <div class="note">הערכה</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="block">
+    <div class="block-title">לוח זמנים</div>
+    <div class="timeline-bar">
+      <div class="tl-segment">
+        <strong>שלב 1</strong>
+        הקמה | שבועות 1-2
+      </div>
+      <div class="tl-segment">
+        <strong>שלב 2</strong>
+        השקה | שבועות 3-4
+      </div>
+      <div class="tl-segment">
+        <strong>שלב 3</strong>
+        ניהול שוטף | חודש 2+
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div class="block">
+    <div class="block-title">תנאים</div>
+    <div class="terms-inline">
+      <span>התחייבות: X חודשים</span>
+      <span>יציאה: הודעה של X ימים</span>
+      <span>לא כלול: תקציב מדיה</span>
+      <span>תשלום: שוטף + X</span>
+      <span>תוקף: 30 יום</span>
+    </div>
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="sig-compact">
+    <div>
+      <strong>שם הלקוח</strong><br>
+      תפקיד | חברה
+    </div>
+    <div>
+      <strong>שם נותן השירות</strong><br>
+      תפקיד | חברה
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-bar">
+    <div class="contact">
+      <strong>שם החברה</strong> &nbsp;|&nbsp; טלפון &nbsp;|&nbsp; אימייל
+    </div>
+    <button class="cta">אישור והתחלת עבודה</button>
+  </div>
+
+</div>
+
+</body>
+</html>

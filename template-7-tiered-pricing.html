@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template 7 — Tiered Pricing (3 Packages)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --dark: #0f172a;
+    --blue: #1e40af;
+    --blue-mid: #3b82f6;
+    --blue-light: #eff6ff;
+    --orange: #ea580c;
+    --orange-light: #fff7ed;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 50px 44px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    color: #fff;
+    position: relative;
+  }
+
+  .cover .tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+
+  .cover h1 {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cover .desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: #94a3b8;
+    max-width: 520px;
+    margin-bottom: 50px;
+  }
+
+  .cover-info {
+    display: flex;
+    gap: 36px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+
+  .cover-info strong { color: #fff; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 44px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 44px 0;
+  }
+
+  /* ── 3 TIER PRICING ── */
+  .tiers {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .tier {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 30px 24px;
+    text-align: center;
+    position: relative;
+    background: #fff;
+    transition: transform 0.2s;
+  }
+
+  .tier.recommended {
+    border-color: var(--blue);
+    background: var(--blue-light);
+    transform: scale(1.04);
+    box-shadow: 0 8px 30px rgba(30,64,175,0.12);
+  }
+
+  .tier .badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tier .tier-name {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .tier.recommended .tier-name { color: var(--blue); }
+
+  .tier .tier-price {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .tier .tier-period {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .tier .setup-note {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+
+  .tier.recommended .setup-note { background: #dbeafe; }
+
+  .tier ul {
+    list-style: none;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .tier ul li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tier ul li:last-child { border-bottom: none; }
+
+  .tier ul li.included::before { content: "✓"; color: var(--blue); font-weight: 900; }
+  .tier ul li.not-included { color: #cbd5e1; }
+  .tier ul li.not-included::before { content: "—"; color: #cbd5e1; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 13px;
+  }
+
+  .compare-table thead { background: var(--dark); color: #fff; }
+
+  .compare-table th {
+    padding: 12px 14px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .compare-table th:first-child { text-align: right; }
+
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .compare-table td:first-child { text-align: right; font-weight: 500; }
+
+  .compare-table tbody tr:nth-child(even) { background: var(--bg); }
+
+  .compare-table .check { color: var(--blue); font-weight: 700; }
+  .compare-table .no { color: #cbd5e1; }
+
+  /* ── WHY UPGRADE ── */
+  .upgrade-box {
+    background: var(--orange-light);
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .upgrade-box h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .upgrade-box p {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0;
+  }
+
+  /* ── TERMS ── */
+  .terms-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .term-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .term-box h4 { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .term-box p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  /* ── SIGNATURE ── */
+  .sig-row {
+    display: flex;
+    gap: 50px;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 2px solid var(--dark);
+  }
+
+  .sig-col { flex: 1; }
+  .sig-col .name { font-weight: 700; font-size: 14px; }
+  .sig-col .role { font-size: 12px; color: var(--muted); }
+
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="tag">הצעת מחיר</div>
+  <h1>בחרו את המסלול<br>שמתאים לכם</h1>
+  <p class="desc">3 חבילות שירות מותאמות — מהבסיסי ועד המקיף. תמיד אפשר לשדרג.</p>
+  <div class="cover-info">
+    <span><strong>עבור:</strong> שם הלקוח</span>
+    <span><strong>מאת:</strong> שם החברה</span>
+    <span><strong>תאריך:</strong> מאי 2026</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="page">
+
+  <div class="section">
+    <div class="section-label">תקציר</div>
+    <h2>מה אנחנו מציעים</h2>
+    <p>תיאור קצר של השירות — מה הבעיה, מה הפתרון, ולמה בחרנו במבנה חבילות שמאפשר לכם לגדול בקצב שלכם.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ 3 TIERS ═══ -->
+  <div class="section">
+    <div class="section-label">חבילות</div>
+    <h2>בחרו מסלול</h2>
+
+    <div class="tiers">
+      <!-- BASIC -->
+      <div class="tier">
+        <div class="tier-name">בסיסי</div>
+        <div class="tier-price">₪X,XXX</div>
+        <div class="tier-period">לחודש</div>
+        <div class="setup-note">הקמה: ₪XX,XXX</div>
+        <ul>
+          <li class="included">שירות ראשון</li>
+          <li class="included">שירות שני</li>
+          <li class="included">דוח חודשי</li>
+          <li class="not-included">שירות מתקדם</li>
+          <li class="not-included">שירות פרימיום</li>
+        </ul>
+      </div>
+
+      <!-- RECOMMENDED -->
+      <div class="tier recommended">
+        <div class="badge">הכי פופולרי</div>
+        <div class="tier-name">מקצועי</div>
+        <div class="tier-price">₪X,XXX</div>
+        <div class="tier-period">לחודש</div>
+        <div class="setup-note">הקמה: ₪XX,XXX</div>
+        <ul>
+          <li class="included">שירות ראשון</li>
+          <li class="included">שירות שני</li>
+          <li class="included">דוח שבועי</li>
+          <li class="included">שירות מתקדם</li>
+          <li class="not-included">שירות פרימיום</li>
+        </ul>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="tier">
+        <div class="tier-name">פרימיום</div>
+        <div class="tier-price">₪XX,XXX</div>
+        <div class="tier-period">לחודש</div>
+        <div class="setup-note">הקמה: ₪XX,XXX</div>
+        <ul>
+          <li class="included">שירות ראשון</li>
+          <li class="included">שירות שני</li>
+          <li class="included">דוח שבועי + דשבורד</li>
+          <li class="included">שירות מתקדם</li>
+          <li class="included">שירות פרימיום</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="upgrade-box">
+      <h4>למה החבילה המקצועית הכי פופולרית?</h4>
+      <p>רוב הלקוחות שלנו מתחילים עם המקצועית — היא כוללת את כל מה שצריך להתחלה עם תוצאות, בלי להתחייב על הכל מהיום הראשון. תמיד אפשר לשדרג לפרימיום כשהתוצאות מגיעות.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ COMPARISON TABLE ═══ -->
+  <div class="section">
+    <div class="section-label">השוואה</div>
+    <h2>מה כלול בכל חבילה</h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>שירות</th>
+          <th>בסיסי</th>
+          <th>מקצועי</th>
+          <th>פרימיום</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>שירות ראשון</td>
+          <td class="check">✓</td>
+          <td class="check">✓</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>שירות שני</td>
+          <td class="check">✓</td>
+          <td class="check">✓</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>שירות שלישי</td>
+          <td class="no">—</td>
+          <td class="check">✓</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>שירות רביעי</td>
+          <td class="no">—</td>
+          <td class="check">✓</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>שירות חמישי</td>
+          <td class="no">—</td>
+          <td class="no">—</td>
+          <td class="check">✓</td>
+        </tr>
+        <tr>
+          <td>דיווח</td>
+          <td>חודשי</td>
+          <td>שבועי</td>
+          <td>שבועי + דשבורד</td>
+        </tr>
+        <tr>
+          <td>שיחות סטטוס</td>
+          <td>חודשית</td>
+          <td>שבועית</td>
+          <td>שבועית + Slack</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══ TERMS ═══ -->
+  <div class="section">
+    <div class="section-label">תנאים</div>
+    <h2>תנאי התקשרות</h2>
+
+    <div class="terms-row">
+      <div class="term-box">
+        <h4>תקופת התחייבות</h4>
+        <p>X חודשים מינימום, לאחר מכן חודש בחודש</p>
+      </div>
+      <div class="term-box">
+        <h4>תנאי יציאה</h4>
+        <p>הודעה של X ימים מראש</p>
+      </div>
+      <div class="term-box">
+        <h4>שדרוג / שנמוך</h4>
+        <p>ניתן לשנות חבילה בהתראה של חודש</p>
+      </div>
+      <div class="term-box">
+        <h4>לא כלול</h4>
+        <p>תקציב מדיה, מנויי תוכנה חיצוניים</p>
+      </div>
+    </div>
+
+    <div class="sig-row">
+      <div class="sig-col">
+        <p class="name">שם הלקוח</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+      <div class="sig-col">
+        <p class="name">שם נותן השירות</p>
+        <p class="role">תפקיד | חברה</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    הצעה תקפה ל-30 יום &nbsp;|&nbsp; שם החברה &copy; 2026
+  </div>
+
+</div>
+
+</body>
+</html>
